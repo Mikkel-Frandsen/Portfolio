@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mikkel Frandsen · Portfolio</title>
+  <meta name="claude:search" content="A personal portfolio website laid out as a year-by-year timeline of a student's studies. A clickable terminal preview opens an earlier web-terminal portfolio with fractal and flow field projects; later sections show race photos and a media project showcase. Dark, minimal developer portfolio.">
+  <meta name="description" content="Projects and milestones from my studies, year by year.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Mikkel Frandsen</h1>
+    <p class="lede">Five years of study, one page. Code, endurance and a media project, year by year.</p>
+    <nav class="jump">
+      <a href="#y1-2">Y1–Y2</a>
+      <a href="#y3-4">Y3–Y4</a>
+      <a href="#y5">Y5</a>
+    </nav>
+  </header>
+
+  <main class="timeline">
+
+    <!-- Y1–Y2: the original portfolio, entered by clicking -->
+    <section id="y1-2" class="year">
+      <div class="year-label"><span>Y1</span><span>Y2</span></div>
+      <div class="year-body">
+        <h2>The first portfolio</h2>
+        <p>My first portfolio: a web terminal I built to host my early projects, including interactive fractals (Mandelbrot and Julia sets) and flow fields. Click it to step inside.</p>
+        <a class="enter" href="Portfolio/index.html" aria-label="Enter the Y1–Y2 portfolio">
+          <div class="mini-terminal">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <pre>Welcome to My Web Terminal
+========================
+This is the terminal for Mikkel Frandsen's projects
+
+&gt; projects
+Here are my current projects:
+    flowfields
+    fractal
+
+&gt; <span class="typed"></span><span class="caret">_</span></pre>
+          </div>
+          <span class="enter-label">Enter the Y1–Y2 site &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Y3–Y4: Ironman -->
+    <section id="y3-4" class="year">
+      <div class="year-label"><span>Y3</span><span>Y4</span></div>
+      <div class="year-body">
+        <h2>Ironman 70.3 &amp; Ironman</h2>
+        <p>Alongside my studies I trained for and finished an Ironman 70.3, and then a full Ironman.</p>
+        <div class="photos">
+          <figure>
+            <img src="images/ironman-70-3.jpg" alt="Crossing the finish line at Ironman 70.3" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Photo: Ironman 70.3 finish'}))">
+            <figcaption>Ironman 70.3</figcaption>
+          </figure>
+          <figure>
+            <img src="images/ironman-full.jpg" alt="Crossing the finish line at a full Ironman" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Photo: full Ironman finish'}))">
+            <figcaption>Ironman</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Y5: FrandsenTV -->
+    <section id="y5" class="year">
+      <div class="year-label"><span>Y5</span></div>
+      <div class="year-body">
+        <h2>FrandsenTV</h2>
+        <p>The TV system I built for my own living room: Qt 6 and C++ on a small Debian PC, driven by the normal TV remote. Click it to see the demo and how it works.</p>
+        <a class="enter" href="FrandsenTV/index.html" aria-label="Open the FrandsenTV showcase">
+          <div class="tv">
+            <div class="tv-screen">
+              <div class="tv-nav"><b>FrandsenTV</b><span>Home</span><span>TV</span><span>Movies</span><span>Games</span><span>Apps</span></div>
+              <div class="tv-row-title">Continue Watching</div>
+              <div class="tv-row"><i class="p"><u style="width:70%"></u></i><i class="p"><u style="width:35%"></u></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+              <div class="tv-row-title">Recommended</div>
+              <div class="tv-row"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="tv-stand"></div>
+          </div>
+          <span class="enter-label">Enter FrandsenTV &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="https://github.com/mikkellhf">GitHub</a>
+  </footer>
+
+  <script>
+    // Little typing loop in the Y1–Y2 preview
+    const cmds = ['fractal', 'flowfields', 'help'];
+    const el = document.querySelector('.typed');
+    let i = 0, j = 0, del = false;
+    (function tick() {
+      const w = cmds[i];
+      el.textContent = w.slice(0, j);
+      if (!del && j < w.length) j++;
+      else if (!del) { del = true; return setTimeout(tick, 1400); }
+      else if (j > 0) j--;
+      else { del = false; i = (i + 1) % cmds.length; }
+      setTimeout(tick, del ? 45 : 110);
+    })();
+  </script>
+</body>
+</html>
