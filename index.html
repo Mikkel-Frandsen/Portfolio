@@ -26,7 +26,7 @@
       <div class="year-label"><span>Y1</span><span>Y2</span></div>
       <div class="year-body">
         <h2>The first portfolio</h2>
-        <p>My first portfolio: a web terminal I built to host my early projects, including interactive fractals (Mandelbrot and Julia sets) and flow fields. Click it to step inside.</p>
+        <p>My first portfolio: a web terminal I built to host my early projects, including interactive fractals (Mandelbrot and Julia sets), flow fields, Minesweeper and a tic-tac-toe game you play inside the terminal. Click it to step inside.</p>
         <a class="enter" href="Portfolio/index.html" aria-label="Enter the Y1–Y2 portfolio">
           <div class="mini-terminal">
             <div class="bar"><i></i><i></i><i></i></div>
@@ -38,6 +38,8 @@ This is the terminal for Mikkel Frandsen's projects
 Here are my current projects:
     flowfields
     fractal
+    minesweeper
+    tictactoe
 
 &gt; <span class="typed"></span><span class="caret">_</span></pre>
           </div>
@@ -90,12 +92,12 @@ Here are my current projects:
   </main>
 
   <footer>
-    <a href="https://github.com/mikkellhf">GitHub</a>
+    <a href="https://github.com/mikkel-frandsen">GitHub</a>
   </footer>
 
   <script>
     // Little typing loop in the Y1–Y2 preview
-    const cmds = ['fractal', 'flowfields', 'help'];
+    const cmds = ["fractal", "minesweeper", "tictactoe", "flowfields"];
     const el = document.querySelector('.typed');
     let i = 0, j = 0, del = false;
     (function tick() {

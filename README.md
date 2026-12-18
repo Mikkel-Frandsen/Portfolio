@@ -1,4 +1,4 @@
-# mikkellhf.github.io
+# mikkel-frandsen.github.io
 
 Personal portfolio. Y1–Y2 is the original web-terminal portfolio in `Portfolio/`.
 
