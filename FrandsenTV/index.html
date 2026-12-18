@@ -26,6 +26,22 @@
   <footer>
     <a href="../index.html">&larr; Back to main site</a>
   </footer>
+<script>
+    const diagrams = [
+      ['box', 'The living-room box'],
+      ['core', 'CoreClient and CoreServer'],
+      ['rows', 'Fetching movies and shows'],
+      ['streams', 'Finding and playing a stream'],
+      ['live', 'Live fetching while you watch'],
+      ['progress', 'Watch progress'],
+      ['games', 'Games'],
+    ];
+    document.getElementById('diagrams').innerHTML = diagrams.map(([f, t]) => `
+      <figure class="diagram">
+        <a href="../images/diagrams/${f}.svg" target="_blank" rel="noopener"><img src="../images/diagrams/${f}.svg" alt="${t}"></a>
+        <figcaption><strong>${t}</strong></figcaption>
+      </figure>`).join('');
+  </script>
 
 </body>
 </html>
