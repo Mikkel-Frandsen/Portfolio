@@ -1,0 +1,50 @@
+/* Plain look: one accent for links only, no pills, no glows, no badges */
+:root {
+  --bg: #141414;
+  --panel: #1b1b1b;
+  --line: #2c2c2c;
+  --text: #e6e4e0;
+  --muted: #a3a09a;
+  --accent: #e5b567;
+}
+body { font-size: 17px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+.hero { padding-top: 8vh; }
+.hero h1 { font-size: clamp(32px, 5vw, 44px); font-weight: 650; letter-spacing: -0.01em; }
+.lede { color: var(--text); font-size: 18px; margin: 0 0 8px; }
+.contact { margin: 0 0 24px; color: var(--muted); }
+
+/* Year tabs: plain underlined words */
+.jump { gap: 22px; border-bottom: 1px solid var(--line); }
+.jump a, .jump a.active {
+  font-family: var(--sans); font-size: 15px; background: none; border: 0; border-radius: 0;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 6px 0 10px; color: var(--muted);
+}
+.jump a:hover { color: var(--text); border-color: transparent; }
+.jump a.active { color: var(--text); border-bottom-color: var(--text); }
+.carousel { border-top: 0; }
+.car-btn { display: none; }
+
+/* Headings and body */
+.year-body h2 { font-size: 26px; font-weight: 650; }
+.year-body > p, .pane > p { color: var(--text); }
+.enter-label, footer { font-family: var(--sans); }
+
+/* Surebet: a plain subsection with "Read more" */
+.side-project { border: 0; border-radius: 0; padding: 0; margin: 24px 0; background: none; }
+.side-project summary { justify-content: flex-start; gap: 14px; }
+.side-project summary h3::before { content: none; }
+.side-project .more { font-size: 15px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.side-project[open] .more { display: none; }
+.side-project p { color: var(--text); }
+
+/* Terminal keeps its monospace, nothing else does */
+.mini-terminal { border-radius: 6px; box-shadow: none; }
+.tv-screen { box-shadow: none; }
+.carousel > .year { height: max(420px, calc(100dvh - 400px)); }
+.carousel > .year { padding-top: 8px; }
+.year-body h2 { margin-top: 0; }
+.carousel .tv { max-width: min(100%, calc((100dvh - 650px) * 1.6)); }
+.hero { padding-bottom: 0; }
+.carousel > .year { padding-top: 14px; }
+.year-body h2 { line-height: 1.2; }

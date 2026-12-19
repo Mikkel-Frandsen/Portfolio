@@ -7,26 +7,47 @@
   <meta name="claude:search" content="A personal portfolio website laid out as a year-by-year timeline of a student's studies. A clickable terminal preview opens an earlier web-terminal portfolio with fractal and flow field projects; later sections show race photos and a media project showcase. Dark, minimal developer portfolio.">
   <meta name="description" content="Projects and milestones from my studies, year by year.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="plain.css">
 </head>
 <body>
   <header class="hero">
     <h1>Mikkel Frandsen</h1>
-    <p class="lede">Five years of study, one page. Code, endurance and a media project, year by year.</p>
-    <nav class="jump">
-      <a href="#y1-2">Y1–Y2</a>
-      <a href="#y3-4">Y3–Y4</a>
-      <a href="#y5">Y5</a>
+    <p class="lede">Computer science master's student in Copenhagen. I build things I actually use, like the TV system in my living room.</p>
+    <p class="contact"><a class="mail" data-u="mikkellhf" data-d="gmail.com" href="#">Email</a> · <a href="https://github.com/mikkel-frandsen">GitHub</a> · <a href="https://www.linkedin.com/in/mikkel-lykke-hvid-frandsen-95b325187/">LinkedIn</a> · <a href="[CV.pdf]">CV (PDF)</a></p>
+    <nav class="jump" id="tabs" aria-label="Years">
+      <a href="#about" data-i="0">About</a>
+      <a href="#y1-2" data-i="1">Y1–Y2</a>
+      <a href="#y3-4" data-i="2">Y3–Y4</a>
+      <a href="#y5" data-i="3">Y5</a>
+      <a href="#skills" data-i="4">Skills</a>
     </nav>
   </header>
 
-  <main class="timeline">
+  <main class="carousel-wrap">
+    <button class="car-btn prev" id="prev" aria-label="Previous">&larr;</button>
+    <button class="car-btn next" id="next" aria-label="Next">&rarr;</button>
+    <div class="carousel" id="carousel">
 
     <!-- Y1–Y2: the original portfolio, entered by clicking -->
+    <section id="about" class="year">
+      <div class="year-body">
+        <h2>About me</h2>
+        <p>I'm Mikkel, a computer science ("Datalogi") master's student at the University of Copenhagen. I'm curious by nature, and I enjoy applying what I learn to personal projects I actually use. The most developed one is FrandsenTV, a TV system I wrote in Qt and C++. I have also spent evenings scraping betting odds to hunt for surebets, with varying degrees of success.</p>
+        <p>The terms of my study grant (handicaptillæg) meant I couldn't have a student job during my degree, so I put that time into my courses and my own projects instead. For my final year I planned my master's thesis so I'd be allowed to work as a teaching assistant, and from April 2027 I'll be a TA in Proactive Computer Security, a course I got 12 in myself.</p>
+        <p>Outside of the computer I enjoy long-distance running, hiking and triathlons. I finished an Ironman 70.3 in my third year and a full Ironman in my fourth, the same year I got married. Training for that around my studies made me structured and persistent: I plan my weeks, break big goals into small steps, and keep going when it gets dull. I bring the same hard work to my studies, where I've kept a 10.4 average.</p>
+      </div>
+    </section>
+
     <section id="y1-2" class="year">
-      <div class="year-label"><span>Y1</span><span>Y2</span></div>
       <div class="year-body">
         <h2>The first portfolio</h2>
-        <p>My first portfolio: a web terminal I built to host my early projects, including interactive fractals (Mandelbrot and Julia sets), flow fields, Minesweeper and a tic-tac-toe game you play inside the terminal. Click it to step inside.</p>
+        <div class="subtabs" role="tablist" aria-label="Studies or projects">
+          <button role="tab" aria-selected="true" data-pane="pr">Projects</button>
+          <button role="tab" aria-selected="false" data-pane="st">Studies</button>
+        </div>
+        <div class="pane" data-pane="pr">
+        <p>My first portfolio: a web terminal I built to host my early projects, including interactive fractals (Mandelbrot and Julia sets), flow fields, Minesweeper and a tic-tac-toe game you play inside the terminal.</p>
+        <p>A disclaimer: looking back at it now, it is quite crude. It was made before the wave of AI polish that makes every website look nice, and I have deliberately only ported it from the original repository (because of differences in hosting), not redesigned it.</p>
         <a class="enter" href="https://mikkel-frandsen.github.io/Y1Y2Projects/" aria-label="Enter the Y1–Y2 portfolio">
           <div class="mini-terminal">
             <div class="bar"><i></i><i></i><i></i></div>
@@ -46,33 +67,60 @@ Here are my current projects:
           <span class="enter-label">Enter the Y1–Y2 site &rarr;</span>
         </a>
       </div>
+        <div class="pane" data-pane="st" hidden>
+        <p class="studies-intro">The first two years were the foundation: learning to program properly, algorithms, the maths behind it all, and how computers and databases work under the hood. My average for the two years is 10.3 on the Danish 7-point scale. These are the courses I got the most out of:</p>
+          <table class="courses"><thead><tr><th>Course</th><th>Grade</th></tr></thead><tbody><tr><td>Databases and Information Systems<span class="used">Used in <a href="#y3-4">Surebet scraper</a></span></td><td>12</td></tr><tr><td>Implementation of Programming Languages<span class="used">Used in Web terminal</span></td><td>12</td></tr><tr><td>Mathematical Analysis and Probability<span class="used">Used in Fractals</span></td><td>12</td></tr><tr><td>Modelling and Analysis of Data</td><td>12</td></tr><tr><td>Algorithms and Data Structures<span class="used">Used in Minesweeper</span></td><td>10</td></tr><tr><td>Computer Systems</td><td>10</td></tr><tr><td>Software Development<span class="used">Used in Web terminal</span></td><td>10</td></tr><tr><td>Linear Algebra<span class="used">Used in Flow fields</span></td><td>10</td></tr></tbody></table>
+        </div>
+      </div>
     </section>
 
     <!-- Y3–Y4: Ironman -->
     <section id="y3-4" class="year">
-      <div class="year-label"><span>Y3</span><span>Y4</span></div>
       <div class="year-body">
         <h2>Ironman 70.3 &amp; Ironman</h2>
-        <p>Alongside my studies I trained for and finished an Ironman 70.3, and then a full Ironman.</p>
+        <div class="subtabs" role="tablist" aria-label="Studies or projects">
+          <button role="tab" aria-selected="true" data-pane="pr">Projects</button>
+          <button role="tab" aria-selected="false" data-pane="st">Studies</button>
+        </div>
+        <div class="pane" data-pane="pr">
+        <p>In year 3 I wanted a goal outside my studies, so I set myself the goal of doing an Ironman. My only background was running, so learning to swim and ride long distances was quite the task. I finished my first Ironman 70.3 that year.</p>
+        <p>The following year I went the full distance and finished a full Ironman, and got married! Fitting the training around my studies taught me a lot about time management and persistence.</p>
+        <p>With training taking most of my free time, I didn't have room for big side projects. I did start a machine learning project, the classic one of using historical stock data to predict future prices, but I put it aside before pushing it, and one new PC later it is gone. One small project I did keep coming back to and finish was a betting odds scraper.</p>
+        <details class="side-project">
+          <summary><h3>Surebet scraper</h3><span class="more">Read more</span></summary>
+          <p>A Python and Selenium scraper that collects 1X2 football odds from four Danish bookmakers (vbet, Betinia, LeoVegas and Betsson) across the big five leagues and the Danish Superliga. Each site fought back in its own way, with shadow DOM, lazy-loaded lists and class names that change, so each one has its own scraping logic. Team names are normalised to shared codes and everything is stored in MySQL.</p>
+          <p>A small Flask API returns the best odds for each outcome across the bookmakers, and a simple JS page shows them. On top of that it checks for surebets, where 1/home + 1/draw + 1/away is below 1. However, with so few bookmakers, the best combined margin I found in Serie A was about 3.4%, so no free money yet.</p>
+          <p>Part of the problem is that Denmark only has a small number of licensed betting sites, so there are few prices to compare. Naturally, adding more sports would raise the chances, especially binary (two-outcome) sports like tennis, where only two prices have to line up instead of three.</p>
+        </details>
         <div class="photos">
           <figure>
             <img src="images/ironman-70-3.jpg" alt="Crossing the finish line at Ironman 70.3" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Photo: Ironman 70.3 finish'}))">
-            <figcaption>Ironman 70.3</figcaption>
+            <figcaption>Ironman 70.3, Y3</figcaption>
           </figure>
           <figure>
             <img src="images/ironman-full.jpg" alt="Crossing the finish line at a full Ironman" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Photo: full Ironman finish'}))">
-            <figcaption>Ironman</figcaption>
+            <figcaption>Ironman, Y4</figcaption>
           </figure>
+        </div>
+      </div>
+        <div class="pane" data-pane="st" hidden>
+        <p class="studies-intro">In years 3 and 4 I finished my bachelor's project and started my master's, leaning towards security, systems and machine learning. My average for these two years is 10.5. The courses that stood out:</p>
+          <table class="courses"><thead><tr><th>Course</th><th>Grade</th></tr></thead><tbody><tr><td>Bachelor's project (15 ECTS)</td><td>12</td></tr><tr><td>IT Security<span class="used">Used in <a href="FrandsenTV/index.html">FrandsenTV</a></span></td><td>12</td></tr><tr><td>Proactive Computer Security<span class="used">Used in <a href="FrandsenTV/index.html">FrandsenTV</a></span></td><td>12</td></tr><tr><td>Advanced Computer Systems<span class="used">Used in <a href="FrandsenTV/index.html">FrandsenTV</a></span></td><td>12</td></tr><tr><td>Reactive and Event-Based Systems<span class="used">Used in <a href="FrandsenTV/index.html">FrandsenTV</a></span></td><td>12</td></tr><tr><td>Deep Learning<span class="used">Used in Stock model</span></td><td>12</td></tr><tr><td>Cloud-based Health Apps</td><td>12</td></tr><tr><td>Programming Massively Parallel Hardware</td><td>10</td></tr></tbody></table>
         </div>
       </div>
     </section>
 
     <!-- Y5: FrandsenTV -->
     <section id="y5" class="year">
-      <div class="year-label"><span>Y5</span></div>
       <div class="year-body">
         <h2>FrandsenTV</h2>
+        <div class="subtabs" role="tablist" aria-label="Studies or projects">
+          <button role="tab" aria-selected="true" data-pane="pr">Projects</button>
+          <button role="tab" aria-selected="false" data-pane="st">Studies</button>
+        </div>
+        <div class="pane" data-pane="pr">
         <p>The TV system I built for my own living room: Qt 6 and C++ on a small Debian PC, driven by the normal TV remote. Click it to see the demo and how it works.</p>
+        <p>The repository is private because parts of it deal with third-party streaming sources.</p>
         <a class="enter" href="FrandsenTV/index.html" aria-label="Open the FrandsenTV showcase">
           <div class="tv">
             <div class="tv-screen">
@@ -87,8 +135,33 @@ Here are my current projects:
           <span class="enter-label">Enter FrandsenTV &rarr;</span>
         </a>
       </div>
+        <div class="pane" data-pane="st" hidden>
+        <p class="studies-intro">My final year is still under way. So far I've taken these two:</p>
+          <table class="courses"><thead><tr><th>Course</th><th>Grade</th></tr></thead><tbody><tr><td>Natural Language Processing</td><td>10</td></tr><tr><td>IT Project Management</td><td>10</td></tr></tbody></table>
+          <p class="studies-intro" style="margin-top:20px">I'm writing my master's thesis on [TOPIC], due [MONTH 2027].</p>
+          <p class="studies-intro">From April 2027 I'll be a teaching assistant in Proactive Computer Security, a master's course I took myself and got 12 in.</p>
+        </div>
+      </div>
     </section>
 
+    <section id="skills" class="year">
+      <div class="year-body">
+        <h2>Skills</h2>
+        <p>What I work with, and where I have used it.</p>
+        <h3>Work</h3>
+        <table class="skills"><tbody><tr><td>Teaching assistant (from April 2027)</td><td>Proactive Computer Security, University of Copenhagen</td></tr></tbody></table>
+        <h3>Languages</h3>
+        <table class="skills"><tbody><tr><td>Python</td><td>Surebet scraper, stock model, data analysis and ML coursework</td></tr><tr><td>C++</td><td>FrandsenTV</td></tr><tr><td>JavaScript, HTML and CSS</td><td>This site, the web terminal and its games</td></tr><tr><td>SQL</td><td>Surebet scraper (MySQL), FrandsenTV (SQLite)</td></tr><tr><td>C#</td><td>A lot of .NET work</td></tr><tr><td>C</td><td>Computer Systems</td></tr><tr><td>F#</td><td>First-year programming courses, on .NET</td></tr><tr><td>Haskell</td><td>Bachelor's project, Advanced Programming</td></tr><tr><td>CUDA and Futhark</td><td>Programming Massively Parallel Hardware</td></tr></tbody></table>
+        <h3>Frameworks and tools</h3>
+        <table class="skills"><tbody><tr><td>.NET</td><td>A lot of experience, with C# and F#</td></tr><tr><td>Qt 6 and QML</td><td>FrandsenTV</td></tr><tr><td>Flask</td><td>Surebet scraper API</td></tr><tr><td>Selenium</td><td>Surebet scraper</td></tr><tr><td>MySQL and SQLite</td><td>Surebet scraper, FrandsenTV</td></tr><tr><td>Git</td><td>All of my projects</td></tr></tbody></table>
+        <h3>Systems and security</h3>
+        <table class="skills"><tbody><tr><td>Linux (Debian)</td><td>FrandsenTV runs on a small Debian PC</td></tr><tr><td>Networking and VPN</td><td>FrandsenTV keeps its own network and VPN healthy</td></tr><tr><td>Client/server design</td><td>FrandsenTV CoreClient and CoreServer</td></tr><tr><td>IT security</td><td>IT Security and Proactive Computer Security, both graded 12</td></tr></tbody></table>
+        <h3>Data and machine learning</h3>
+        <table class="skills"><tbody><tr><td>Data processing and analysis</td><td>Modelling and Analysis of Data, stock model</td></tr><tr><td>Image analysis</td><td>Signal and Image Processing, Deep Learning</td></tr><tr><td>Deep learning</td><td>Deep Learning, stock model</td></tr><tr><td>Natural language processing</td><td>NLP course</td></tr></tbody></table>
+      </div>
+    </section>
+
+    </div>
   </main>
 
   <footer>
@@ -96,6 +169,39 @@ Here are my current projects:
   </footer>
 
   <script>
+    // Carousel: tabs, arrows, keyboard and #hash stay in sync with the slide in view
+    {
+      const car = document.getElementById('carousel');
+      const slides = [...car.querySelectorAll('.year')];
+      const tabs = [...document.querySelectorAll('#tabs a')];
+      let cur = 0;
+      const go = (i, smooth = true) => {
+        cur = Math.max(0, Math.min(slides.length - 1, i));
+        car.scrollTo({ left: slides[cur].offsetLeft - car.offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
+      };
+      const mark = i => {
+        cur = i;
+        tabs.forEach((t, k) => t.classList.toggle('active', k === i));
+        document.getElementById('prev').disabled = i === 0;
+        document.getElementById('next').disabled = i === slides.length - 1;
+        history.replaceState(null, '', i ? '#' + slides[i].id : location.pathname);
+      };
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) mark(slides.indexOf(e.target));
+      }), { root: car, threshold: 0.6 });
+      slides.forEach(s => io.observe(s));
+      tabs.forEach((t, k) => t.addEventListener('click', e => { e.preventDefault(); go(k); }));
+      document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+      document.getElementById('next').addEventListener('click', () => go(cur + 1));
+      document.addEventListener('keydown', e => {
+        if (e.target.closest('input, textarea')) return;
+        if (e.key === 'ArrowLeft') go(cur - 1);
+        if (e.key === 'ArrowRight') go(cur + 1);
+      });
+      const start = slides.findIndex(s => '#' + s.id === location.hash);
+      if (start > 0) requestAnimationFrame(() => go(start, false));
+      mark(Math.max(start, 0));
+    }
     // Little typing loop in the Y1–Y2 preview
     const cmds = ["fractal", "minesweeper", "tictactoe", "flowfields"];
     const el = document.querySelector('.typed');
@@ -109,6 +215,15 @@ Here are my current projects:
       else { del = false; i = (i + 1) % cmds.length; }
       setTimeout(tick, del ? 45 : 110);
     })();
+    // Studies | Projects tabs inside each slide
+    document.querySelectorAll('.subtabs').forEach(bar => bar.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const body = bar.parentElement;
+      bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b));
+      body.querySelectorAll('.pane').forEach(p => p.hidden = p.dataset.pane !== b.dataset.pane);
+    }));
+    // Build the mailto link in the browser so the address isn't plain text in the HTML
+    document.querySelectorAll('a.mail').forEach(a => { a.href = 'mailto:' + a.dataset.u + '@' + a.dataset.d; });
   </script>
 </body>
 </html>

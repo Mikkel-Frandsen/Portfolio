@@ -145,7 +145,7 @@ figcaption { font-family: var(--mono); font-size: 13px; color: var(--muted); mar
 footer {
   max-width: 900px;
   margin: 0 auto;
-  padding: 48px 24px 64px;
+  padding: 16px 24px;
   border-top: 1px solid var(--line);
   font-family: var(--mono);
   font-size: 14px;
@@ -193,3 +193,125 @@ footer {
 .sub-hero h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; margin: 0 0 16px; }
 .sub-body { max-width: 900px; margin: 0 auto; padding: 0 24px 64px; }
 .sub-body h2 { margin: 48px 0 16px; font-size: 24px; }
+
+/* Y4 photo hotspot */
+.hotspot-photo { position: relative; }
+.hotspot {
+  position: absolute; border: 2px dashed rgba(255,255,255,.7); border-radius: 40%;
+  background: transparent; cursor: pointer; padding: 0;
+}
+.hotspot:hover, .hotspot:focus-visible { border-color: var(--accent); outline: none; }
+.hotspot-note {
+  position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%);
+  background: var(--accent); color: #111; font-weight: 600; padding: 8px 14px;
+  border-radius: 999px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.hotspot-photo.show .hotspot-note { opacity: 1; }
+
+/* Year carousel */
+.carousel-wrap { position: relative; max-width: 1000px; margin: 0 auto; padding: 0 56px; }
+.carousel {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; border-top: 1px solid var(--line);
+}
+.carousel::-webkit-scrollbar { display: none; }
+.carousel > .year {
+  flex: 0 0 100%; min-width: 0; scroll-snap-align: start;
+  border-top: 0; padding: 40px 0;
+}
+.carousel .year-label { position: static; }
+.car-btn {
+  position: absolute; top: 60px; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--panel); color: var(--text);
+  font-size: 18px; cursor: pointer; z-index: 2;
+}
+.car-btn.prev { left: 0; }
+.car-btn.next { right: 0; }
+.car-btn:hover:not(:disabled), .car-btn:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+.car-btn:disabled { opacity: .3; cursor: default; }
+.jump a.active { background: var(--accent); border-color: var(--accent); color: #111; }
+@media (max-width: 640px) {
+  .carousel-wrap { padding: 0 16px; }
+  .car-btn { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .carousel { scroll-behavior: auto; } }
+
+.side-project{border:1px solid #2a2a2a;border-left:3px solid var(--accent);border-radius:6px;padding:14px 16px;margin:16px 0}
+.side-project h3{margin:0 0 8px;font-size:1.05rem}
+.side-project p{margin:0 0 10px}
+.side-project .tags{margin:0;font-size:.85rem;opacity:.7}
+
+/* Compact header: name, tabs, then the chosen slide with its own title */
+.hero { padding: 7vh 24px 3vh; }
+.hero h1 { font-size: clamp(32px, 5vw, 48px); margin: 0 0 8px; }
+.lede { font-size: 17px; margin: 0 0 24px; }
+.carousel > .year { grid-template-columns: 1fr; gap: 0; }
+.hero { max-width: 1000px; padding-left: 56px; padding-right: 56px; box-sizing: border-box; }
+@media (max-width: 640px) { .hero { padding-left: 16px; padding-right: 16px; } }
+
+/* Each slide scrolls on its own (no visible scrollbar), so the page stays one screen tall */
+.carousel { align-items: flex-start; }
+.carousel > .year {
+  height: max(420px, calc(100dvh - 330px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 16px 16px 0;
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+.carousel > .year::-webkit-scrollbar { display: none; }
+.carousel .tv { max-width: min(100%, calc((100dvh - 560px) * 1.6)); min-width: 320px; }
+.carousel .mini-terminal pre { font-size: 12px; line-height: 1.45; }
+.carousel .year-body > p { max-width: none; }
+.side-project summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.side-project summary::-webkit-details-marker { display: none; }
+.side-project summary h3 { margin: 0; }
+.side-project summary h3::before { content: "+ "; color: var(--accent); font-family: var(--mono); }
+.side-project[open] summary h3::before { content: "− "; }
+.side-project .sp-hint { font-size: .85rem; color: var(--muted); }
+.side-project[open] summary { margin-bottom: 10px; }
+.side-project summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* FrandsenTV diagram carousel */
+.dtabs { margin: 0 0 16px; }
+.dwrap { padding: 0 56px; margin: 0 -56px; max-width: none; }
+.carousel > .dslide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; margin: 0; padding: 24px 0 0; }
+.dslide img { max-height: 65vh; }
+@media (max-width: 640px) { .dwrap { padding: 0; margin: 0; } }
+
+/* Studies block (course highlights per year) */
+.studies { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 14px 16px; margin: 0 0 24px; }
+.studies-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
+.studies .gpa { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+.studies-text { color: var(--muted); margin: 0 0 12px; }
+.course-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.ctag { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+.ctag b { color: var(--accent); font-family: var(--mono); margin-left: 4px; }
+.ctag .to { color: var(--muted); margin-left: 8px; text-decoration: none; }
+.ctag a.to:hover { color: var(--accent); }
+.studies-full { padding: 20px; }
+.studies-full .ctag { font-size: 14px; padding: 6px 14px; }
+.subtabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin: 4px 0 20px; }
+.subtabs button { font: inherit; font-size: 15px; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--muted); padding: 6px 0 10px; cursor: pointer; }
+.subtabs button:hover { color: var(--text); }
+.subtabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); }
+.subtabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Studies tab: a plain course list */
+.studies-intro { color: var(--muted); margin: 0 0 16px; }
+.courses { width: 100%; border-collapse: collapse; font-size: 15px; }
+.courses th { text-align: left; font-weight: 400; font-size: 13px; color: var(--muted); padding: 0 0 6px; border-bottom: 1px solid var(--line); }
+.courses td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.courses th:last-child, .courses td:last-child { text-align: right; width: 4em; }
+.courses td:last-child { font-variant-numeric: tabular-nums; }
+.courses .used { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.courses .used a { color: var(--muted); }
+.courses .used a:hover { color: var(--accent); }
+
+/* Skills slide */
+.year-body h3 { font-size: 16px; margin: 28px 0 8px; }
+.skills { width: 100%; border-collapse: collapse; font-size: 15px; }
+.skills td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.skills td:first-child { width: 34%; padding-right: 16px; }
+.skills td:last-child { color: var(--muted); }
+@media (max-width: 640px) { .skills td { display: block; width: auto; padding: 2px 0; } .skills td:last-child { padding-bottom: 10px; } }
