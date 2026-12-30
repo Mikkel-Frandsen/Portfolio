@@ -11,9 +11,11 @@
   <header class="sub-hero">
     <p class="crumb"><a href="../index.html">Back to main site </a></p>
     <h1>FrandsenTV</h1>
-    <p>FrandsenTV is the TV system I built for our living room. It runs on a small Debian PC, is written in Qt 6 with QML screens on top of C++, and is controlled with the normal TV remote, which I am quite proud of: it makes it feel like any other smart TV app. It lets us watch movies and TV shows, play games and (drumroll please) watch YouTube (the TV version, but ad-free!) in one full-screen app. Underneath, it is split into a UI process and a core process, has its own stream-finding pipeline, and keeps its network and VPN healthy without anyone touching it.</p>
-    <p>Most importantly, it has received the hardest certification there is: daily use by my wife! So much indeed that I have graciously been allowed to cancel our subscription services.</p>
-    <p>I designed the UI with help from Claude, following Apple's Human Interface Guidelines. Claude only worked on the QML screens and was told how the pipelines work. The core, backend and architecture are my own.
+    <p>FrandsenTV is the TV system I built for our living room. It runs on a small Debian PC, is written in Qt 6 with QML screens on top of C++, and is controlled with the normal TV remote - a fact I am quite proud of! It makes it feel like any other smart TV app. It lets us watch movies and TV shows, play games and (drumroll please) watch YouTube (the TV version, but ad-free!) in one full-screen app. Underneath, it is split into a UI process and a core process, has its own stream-finding pipeline, and keeps its network and VPN healthy without anyone touching it. We only use the streaming part for public domain content.</p>
+    <p>Most importantly, it has received the hardest certification there is: daily use by my wife!</p>
+    <p>I designed the UI with help from Claude, following Apple's Human Interface Guidelines. Claude only worked on the QML screens and was told how the pipelines work. The core, backend and architecture are my own.</p>
+    <p>Some of the hardest bugs were in creating the mpv player, but the hardest thing was making a design that would work. Recently I added a search page and a panel for our lights and air purifier, which AI agents built for me, and wiring them in was quite easy because of the architecture.</p>
+    <p class="stack">C++ · Qt 6 and QML · SQLite · mpv · TMDB and Trakt APIs · Debian</p>
   </header>
 
   <main class="sub-body">

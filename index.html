@@ -4,21 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mikkel Frandsen · Portfolio</title>
-  <meta name="description" content="Projects and milestones from my studies, year by year.">
-  <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="plain.css?v=3">
+
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="plain.css?v=5">
 </head>
 <body>
   <header class="hero">
-    <h1>Mikkel Frandsen</h1>
+
+    <div class="hero-top">
+      <div class="hero-text">
+      <h1>Mikkel Frandsen</h1>
     <p class="lede">Computer science master's student in Copenhagen. I built my own TV system, finished a full Ironman, and am probably the first person to complete a No Roads challenge across Copenhagen.</p>
-    <p class="contact"><a class="mail" data-u="mikkellhf" data-d="gmail.com" href="#">Email</a> · <a href="https://github.com/mikkel-frandsen">GitHub</a> · <a href="https://www.linkedin.com/in/mikkel-lykke-hvid-frandsen-95b325187/">LinkedIn</a> · <a href="[CV.pdf]">CV (PDF)</a></p>
-    <nav class="jump" id="tabs" aria-label="Years">
+      <p class="avail">Looking for a full-time job in the Copenhagen area from 1 July 2027.</p>
+
+    <p class="contact"><a class="mail" data-u="mikkellhf" data-d="gmail.com" href="#">Email</a> · <a href="https://github.com/mikkel-frandsen">GitHub</a> · <a href="https://www.linkedin.com/in/mikkel-lykke-hvid-frandsen-95b325187/">LinkedIn</a> · <a href="CV.pdf">CV (PDF)</a></p>
+
+
+      </div>
+      <img class="portrait" src="images/me.jpg" alt="Mikkel Frandsen" onerror="this.remove()">
+    </div>
+
+   <nav class="jump" id="tabs" aria-label="Years">
       <a href="#about" data-i="0">About</a>
-      <a href="#y1-2" data-i="1">Y1–Y2</a>
-      <a href="#y3-4" data-i="2">Y3–Y4</a>
-      <a href="#y5" data-i="3">Y5</a>
-      <a href="#skills" data-i="4">Skills</a>
+      <a href="#skills" data-i="1">What I bring</a>
+      <a href="#y5" data-i="2">Y5</a>
+      <a href="#y3-4" data-i="3">Y3–Y4</a>
+      <a href="#y1-2" data-i="4">Y1–Y2</a>
     </nav>
   </header>
 
@@ -27,14 +38,125 @@
     <button class="car-btn next" id="next" aria-label="Next">&rarr;</button>
     <div class="carousel" id="carousel">
 
-    <!-- Y1–Y2: the original portfolio, entered by clicking -->
     <section id="about" class="year">
       <div class="year-body">
         <h2>About me</h2>
-        <p>I'm Mikkel, a computer science ("Datalogi") master's student at the University of Copenhagen. I'm curious by nature, and I enjoy applying what I learn to personal projects I actually use. The most developed one is FrandsenTV, a TV system I wrote in Qt and C++. I have also spent evenings scraping betting odds to hunt for surebets, with varying degrees of success.</p>
-        <p>The terms of my study grant (handicaptillæg) meant I couldn't have a student job during my degree, so I put that time into my courses and my own projects instead. For my final year I planned my master's thesis so I'd be allowed to work as a teaching assistant, and from April 2027 I'll be a TA in Proactive Computer Security, a course I got 12 in myself.</p>
-        <p>Outside of the computer I enjoy long-distance running, hiking and triathlons. I finished an Ironman 70.3 in my third year and a full Ironman in my fourth, the same year I got married. Training for that around my studies made me structured and persistent: I plan my weeks, break big goals into small steps, and keep going when it gets dull. I bring the same hard work to my studies, where I've kept a 10.4 average.</p>
+        <p>I'm Mikkel, a computer science (<i>Datalogi</i>) master's student at the University of Copenhagen. I'm 27 years old - born and raised in Jylland. I'm curious by nature, and I enjoy applying what I learn to personal projects I actually use.</p>
+          <p>The most developed one is <a href="FrandsenTV/index.html">FrandsenTV</a>, a TV system I wrote in Qt and C++. I wanted a portfolio project that I could also benefit from myself, and today it runs our living room. I designed the interface with help from Claude, following Apple's design guidelines. I have also spent evenings scraping betting odds to hunt for <a href="#y3-4" data-go="y3-4" data-pane="pr">surebets</a>, with varying degrees of success. Most recently I tried having three AI agents build things for me at the same time, which you can read about under <a href="#y5" data-go="y5" data-pane="ai">AI workflow</a>.</p>
+        <p>On my master's I have leaned towards security, systems and machine learning, and I'm now writing <a href="#y5" data-go="y5" data-pane="st">my thesis</a> on energy-aware AI inference in a mesh network. The terms of my study grant (handicaptillæg) meant I couldn't have a student job during my degree, so I put that time into my courses and my own projects instead. For my final year I planned my master's so I'd be allowed to work as a teaching assistant, and from April 2027 I'll be a TA in Proactive Computer Security, a course I got 12 in myself.</p>
+        <p>Outside of the computer I enjoy long-distance running, hiking and triathlons. I finished an <a href="#y3-4" data-go="y3-4" data-pane="pr">Ironman 70.3</a> in my third year and a full Ironman in my fourth, the same year I got married. Fitting the training around my studies taught me a lot about time management and persistence, and I have kept a 10.4 average along the way.</p>
         <p>Fun fact: inspired by GeoWizard's "No Roads" missions, me and a friend have crossed the Municipality of Copenhagen without using any roads, starting in Husum and ending at Sneglen on Amager Strand. We believe it might be a world first!</p>
+      </div>
+    </section>
+
+    <section id="skills" class="year">
+      <div class="year-body">
+        <div class="pitch"><h3>I finish what I start</h3><p class="from"><a href="FrandsenTV/index.html">FrandsenTV</a> · <a href="#y3-4" data-go="y3-4" data-pane="st">10.4 average</a></p><p>I like to follow things through to the end, and to do them properly the first time. FrandsenTV started as a portfolio project and is now what we watch TV on every day, my wife included.</p><p>I try to bring the same care to my studies, where I have a 10.4 average, including 12 in my bachelor's project, both security courses and Advanced Computer Systems.</p></div>
+        <div class="pitch"><h3>I keep going</h3><p class="from"> <a href="#y3-4" data-go="y3-4" data-pane="pr">Ironman</a> · <a href="#about" data-go="about">No Roads crossing</a></p><p>In year 3 I decided to do an Ironman. My only background was running, so learning to swim and ride long distances was quite the task. I finished an Ironman 70.3 that year, and a full Ironman about a year and a half after I started, all while studying full time.</p><p>The No Roads crossing took the same kind of stubbornness. There are a lot of roads between Husum and Amager Strand.</p></div>
+        <div class="pitch"><h3>I solve messy problems</h3><p class="from"> <a href="#y3-4" data-go="y3-4" data-pane="pr">Surebet scraper</a></p><p>My surebet scraper collects football odds from four Danish bookmakers across the big five leagues and the Danish Superliga. Each site fought back in its own way, with shadow DOM, lazy-loaded lists and class names that change, so each one ended up with its own scraping logic. Everything is normalised and stored in MySQL, and a small Flask API returns the best odds.</p><p>It never found a surebet. The closest was a combined margin of about 3.4% in Serie A, and the main reason is that Denmark only has a few licensed betting sites to compare. Adding more sports would help, especially two-outcome sports like tennis, where only two prices have to line up.</p></div>
+        <div class="pitch"><h3>I work well in teams</h3><p class="from"> <span>Onboarding at Sykes</span> · <span>Group projects</span>  · <a href="#y5" data-go="y5" data-pane="st">TA job</a></p><p>I enjoy working in teams, as the learning experience is quite rewarding, both being on the receiving end of someone's epiphany and being the one whose lightbulb went off.</p><p>In my gap years I did onboarding of new employees at Sykes, an international customer service company, in Berlin. Through a lot of group work at university I have also come to like explaining difficult material, which is part of why I'm looking forward to being a TA. The diagrams on the FrandsenTV page are my attempt at explaining my own system.</p><p>I like teams where we can play on each other's strengths, but I don't mind taking on a problem alone either. FrandsenTV and the scraper are both solo projects.</p></div>
+        <div class="pitch"><h3>I build whole systems</h3><p class="from"> <a href="FrandsenTV/index.html">FrandsenTV</a> · <a href="#y3-4" data-go="y3-4" data-pane="st">Advanced Computer Systems (12)</a> · <a href="#y3-4" data-go="y3-4" data-pane="st">Reactive and Event-Based Systems (12)</a> · <a href="#y1-2" data-go="y1-2" data-pane="st">Databases (12)</a></p><p>FrandsenTV was meant to show several things at once, like databases, APIs, C++ and system architecture. It runs on a small Debian PC, is written in Qt 6 with QML screens on top of C++, and is controlled with the normal TV remote. Underneath, it is split into a UI process and a core process that talk as client and server. It has its own stream-finding pipeline, keeps its data in SQLite, and keeps its network and VPN healthy without anyone touching it. The diagrams on the FrandsenTV page show how it all fits together.</p></div>
+        <div class="pitch"><h3>I learn fast</h3><p class="from"> <a href="#y1-2" data-go="y1-2" data-pane="pr">Y1–Y2 projects</a> · <a href="#y1-2" data-go="y1-2" data-pane="st">Courses</a> · <a href="FrandsenTV/index.html">FrandsenTV</a> · <a href="#y3-4" data-go="y3-4" data-pane="pr">Surebet scraper</a></p><p>I pick things up quickly when a project needs them. In my first two years I built fractals, flow fields, Minesweeper and a web terminal to host them, mostly to see how they worked. Later, FrandsenTV taught me Qt and QML, and the scraper taught me Selenium and Flask.</p><p>Along the way I have worked in languages where I manage the memory myself (C, C++ and CUDA) and in memory-managed ones like Python, C# and JavaScript, as well as functional languages like F#, Haskell and Futhark. I have a lot of .NET experience, mostly in C# and F#.</p></div>
+        <div class="pitch"><h3>I work with AI</h3><p class="from"> <a href="#y3-4" data-go="y3-4" data-pane="st">Deep Learning (12)</a> · <a href="#y5" data-go="y5" data-pane="st">Thesis</a> · <a href="FrandsenTV/index.html">FrandsenTV</a></p><p>I have done a lot of data processing, data analysis and image analysis, got 12 in Deep Learning, and took Natural Language Processing this year. My thesis is on energy-aware AI inference in a mesh network.</p><p>I also use AI as a tool in my own projects. Claude helped me design the FrandsenTV interface, but it only ever saw the QML and a description of the pipelines.</p></div>
+        <div class="pitch"><h3>I think about security</h3><p class="from"> <a href="#y3-4" data-go="y3-4" data-pane="st">IT Security (12)</a> · <a href="#y3-4" data-go="y3-4" data-pane="st">Proactive Computer Security (12)</a> · <a href="#y5" data-go="y5" data-pane="st">TA job</a></p><p>Security is one of the areas I have leaned towards on my master's. I got 12 in both IT Security and Proactive Computer Security, and since then I look at my own systems a bit more like an attacker would. From April 2027 I'll be a TA in Proactive Computer Security.</p></div>
+        <h3 class="grp">In short</h3>
+         <dl class="glance">
+          <dt>Languages</dt><dd>Python, C++, C, C#, F#, Haskell, JavaScript, SQL, CUDA, Futhark</dd>
+          <dt>Frameworks and tools</dt><dd>.NET, Qt 6 and QML, Flask, Selenium, MySQL, SQLite, Git, Linux (Debian)</dd>
+          <dt>Education</dt><dd>MSc in Computer Science (2025–) and BSc (2022–2025), University of Copenhagen. Average 10.4 on the Danish scale, where 12 is the top grade</dd>
+          <dt>Areas</dt><dd>Security, systems, AI and machine learning, data</dd>
+          <dt>Work</dt><dd>Teaching assistant in Proactive Computer Security, from April 2027. Customer support and onboarding of new employees at Sykes, Berlin, 2019–2021</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="y5" class="year">
+      <div class="year-body">
+        <h2>FrandsenTV &amp; AI agents</h2>
+        <div class="subtabs" role="tablist" aria-label="Studies or projects">
+          <button role="tab" aria-selected="true" data-pane="pr">FrandsenTV</button>
+          <button role="tab" aria-selected="false" data-pane="ai">AI workflow</button>
+          <button role="tab" aria-selected="false" data-pane="st">Studies</button>
+        </div>
+        <div class="pane" data-pane="pr">
+        <p>The TV system I built for our living room, in Qt 6 and C++ on a small Debian PC and driven by the normal TV remote. I wanted a portfolio project that I could also benefit from myself! It could also show off several different skills, like databases, APIs, C++ and system architecture. Click it to see how it works.</p>
+        <p>The repository is private because parts of it deal with third-party streaming sources, and we only use it for public domain content.</p>
+        <a class="enter" href="FrandsenTV/index.html" aria-label="Open the FrandsenTV showcase">
+          <div class="tv">
+            <div class="tv-screen">
+              <div class="tv-nav"><b>FrandsenTV</b><span>Home</span><span>TV</span><span>Movies</span><span>Games</span><span>Apps</span></div>
+              <div class="tv-row-title">Continue Watching</div>
+              <div class="tv-row"><i class="p"><u style="width:70%"></u></i><i class="p"><u style="width:35%"></u></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+              <div class="tv-row-title">Recommended</div>
+              <div class="tv-row"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="tv-stand"></div>
+          </div>
+          <span class="enter-label">Enter FrandsenTV &rarr;</span>
+        </a>
+      </div>
+        <div class="pane" data-pane="ai" hidden>
+        <p>On 28 December I wanted to see how far I could get in two hours with three Claude Code agents working at the same time. I wanted it as close to how it is done in production as possible, so each agent had its own repository, its own branch and a written brief, and could open several pull requests along the way. I wrote the requirements, answered their questions, tested every pull request and decided what got merged. The agents wrote the code.</p>
+        <p>My Windows desktop had Claude Code open, and from there I kept the overview of the three agents and answered their questions. It was also where I installed the iPhone app, with iloader. My laptop, which runs Linux and is where I have done the FrandsenTV development, pulled every pull request so I could test the redesign and the search.</p>
+        <p>I started at 11:22 and merged the last pull request at 13:10, six pull requests in total.</p>
+        <h3 class="grp">What got built</h3>
+        <div class="src"><h3>Night app</h3><p>I listen to stories at night, and even the lowest volume step on my iPhone is too loud. The night app has one bedtime button that turns the volume down, dims a Hue light over Bluetooth and controls our air purifier through Philips' cloud. I tested it on my own phone.</p><p class="from"><a href="https://github.com/Mikkel-Frandsen/night-app/pull/1">Pull request</a></p></div>
+        <div class="src"><h3>Search for FrandsenTV</h3><p>Before the two hours I had wired the search into the FrandsenTV core myself, which was quite easy because of the architecture, so the agent only had to build the page on top of two functions. Every search gets a request number, so answers to older searches can be thrown away if they arrive late. The agent built the page in QML, with a keyboard at the side, filters, mixed best-match results, loading in the background and a settings page. In its own repository it ran against a mock backend.</p><p class="from"><a href="https://github.com/Mikkel-Frandsen/frandsentv-search-ui/pull/1">Pull request 1</a> · <a href="https://github.com/Mikkel-Frandsen/frandsentv-search-ui/pull/2">Pull request 2</a></p></div>
+        <div class="src"><h3>Light and air purifier panel for FrandsenTV</h3><p>Midway through I got the idea to also control the light and the air purifier from FrandsenTV, so at 12:32 I started a new agent on it. I got that working as well, and tried it in a demo on the real TV box with the real devices.</p><p class="from"><a href="https://github.com/Mikkel-Frandsen/frandsentv-search-ui/pull/3">Pull request</a></p></div>
+        <div class="src"><h3>Redesign of my first portfolio</h3><p>A redesign of the Y1–Y2 portfolio in its own repository. The terminal is still the front page, Minesweeper can now be won, and every page scores 100 in Lighthouse on a local server. The original is still under Y1–Y2.</p><p><a href="https://mikkel-frandsen.github.io/Y1Y2-redesign/">Open the redesigned portfolio &rarr;</a></p><p class="from"><a href="https://github.com/Mikkel-Frandsen/Y1Y2-redesign/pull/1">Pull request 1</a> · <a href="https://github.com/Mikkel-Frandsen/Y1Y2-redesign/pull/2">Pull request 2</a></p></div>
+        <h3 class="grp">My notes</h3>
+        <p>I noted down the mistakes I found when reviewing the pull requests. The agents' own checks had passed every time, so these were all found by trying things myself:</p>
+        <ul>
+          <li>The redesign agent thought my main portfolio was at the root of my GitHub page, but it lives under /Portfolio, so the back link pointed to the wrong place.</li>
+          <li>At first it also moved the terminal away from being the front page, and Minesweeper broke when the page was opened from disk. Its own 44 checks had all passed on a web server.</li>
+          <li>In the night app, the lights would not turn back on, because dimming skipped lights that were off. The agent had a new build ready about three minutes later.</li>
+          <li>In the search, going up from the keyboard did not reach the search bar.</li>
+        </ul>
+        <p>Some of the decisions I made along the way: I asked for three layout sketches for the search before choosing one, and I mixed people and movies under All even though the agent advised against it. I had it reuse the results it had already loaded when you change filter. I tested the air purifier locally before accepting that it had to go through the cloud, and I kept the app IDs out of the public repository.</p>
+        <p>The constant context switching was the hardest part, about 30 jumps between agents and machines in an hour and a half. It was probably harder because I decided to work on two PCs. I did read the code, but since this was more about getting things to work, I did it quickly. I also did not check any of the QML code, as then I would have been here for 10 hours.</p>
+        <p>Since then I have wired both the search and the light panel into the real FrandsenTV app.</p>
+        </div>
+        <div class="pane" data-pane="st" hidden>
+        <p class="studies-intro">My final year is still under way. So far I've taken these two:</p>
+          <table class="courses"><thead><tr><th>Course</th><th>Grade</th></tr></thead><tbody><tr><td>Natural Language Processing</td><td>10</td></tr><tr><td>IT Project Management</td><td>10</td></tr></tbody></table>
+          <p class="studies-intro" style="margin-top:20px">I'm writing my master's thesis on energy-aware AI inference in a mesh network.</p>
+          <p class="studies-intro">From April 2027 I'll be a teaching assistant in Proactive Computer Security, a master's course I took myself and got 12 in.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="y3-4" class="year">
+      <div class="year-body">
+        <h2>Ironman 70.3 &amp; Ironman</h2>
+        <div class="subtabs" role="tablist" aria-label="Studies or projects">
+          <button role="tab" aria-selected="true" data-pane="pr">Projects</button>
+          <button role="tab" aria-selected="false" data-pane="st">Studies</button>
+        </div>
+        <div class="pane" data-pane="pr">
+        <p>In year 3 I wanted a goal outside my studies, so I decided to do an Ironman. My only background was running, so learning to swim and ride long distances was quite the task. I finished my first Ironman 70.3 that year.</p>
+        <p>The following year I went the full distance and finished a full Ironman, and got married! Fitting the training around my studies taught me a lot about time management and persistence.</p>
+        <p>With training taking most of my free time, I didn't have room for big side projects. I did start a machine learning project, the classic one of using historical stock data to predict future prices, but I put it aside before pushing it, and one new PC later it is gone. One small project I did keep coming back to and finish was a betting odds scraper.</p>
+        <details class="side-project">
+          <summary><h3>Surebet scraper</h3><span class="more">Read more</span></summary>
+          <p>A Python and Selenium scraper that collects 1X2 football odds from four Danish bookmakers (vbet, Betinia, LeoVegas and Betsson) across the big five leagues and the Danish Superliga. Each site fought back in its own way, with shadow DOM, lazy-loaded lists and class names that change, so each one has its own scraping logic. Team names are normalised to shared codes and everything is stored in MySQL.</p>
+          <p>A small Flask API returns the best odds for each outcome across the bookmakers, and a simple JS page shows them. On top of that it checks for surebets, where 1/home + 1/draw + 1/away is below 1. However, with so few bookmakers, the best combined margin I found in Serie A was about 3.4%, so no free money yet.</p>
+          <p>Part of the problem is that Denmark only has a small number of licensed betting sites, so there are few prices to compare. Naturally, adding more sports would raise the chances, especially binary (two-outcome) sports like tennis, where only two prices have to line up instead of three.</p>
+        </details>
+        <div class="photos">
+          <figure>
+            <img src="images/ironman-70-3.jpg" alt="Crossing the finish line at Ironman 70.3" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Photo: Ironman 70.3 finish'}))">
+            <figcaption>Ironman 70.3, Y3</figcaption>
+          </figure>
+          <figure>
+            <img src="images/ironman-full.jpg" alt="Crossing the finish line at a full Ironman" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Photo: full Ironman finish'}))">
+            <figcaption>Ironman, Y4</figcaption>
+          </figure>
+        </div>
+      </div>
+        <div class="pane" data-pane="st" hidden>
+        <p class="studies-intro">In years 3 and 4 I finished my bachelor's project and started my master's, leaning towards security, systems and machine learning. My average for these two years is 10.5. The courses that stood out:</p>
+          <table class="courses"><thead><tr><th>Course</th><th>Grade</th></tr></thead><tbody><tr><td>Bachelor's project (15 ECTS)</td><td>12</td></tr><tr><td>IT Security<span class="used">Used in <a href="FrandsenTV/index.html">FrandsenTV</a></span></td><td>12</td></tr><tr><td>Proactive Computer Security<span class="used">Used in <a href="FrandsenTV/index.html">FrandsenTV</a></span></td><td>12</td></tr><tr><td>Advanced Computer Systems<span class="used">Used in <a href="FrandsenTV/index.html">FrandsenTV</a></span></td><td>12</td></tr><tr><td>Reactive and Event-Based Systems<span class="used">Used in <a href="FrandsenTV/index.html">FrandsenTV</a></span></td><td>12</td></tr><tr><td>Deep Learning</td><td>12</td></tr><tr><td>Cloud-based Health Apps</td><td>12</td></tr><tr><td>Programming Massively Parallel Hardware</td><td>10</td></tr></tbody></table>
+        </div>
       </div>
     </section>
 
@@ -74,92 +196,6 @@ Here are my current projects:
       </div>
     </section>
 
-    <!-- Y3–Y4: Ironman -->
-    <section id="y3-4" class="year">
-      <div class="year-body">
-        <h2>Ironman 70.3 &amp; Ironman</h2>
-        <div class="subtabs" role="tablist" aria-label="Studies or projects">
-          <button role="tab" aria-selected="true" data-pane="pr">Projects</button>
-          <button role="tab" aria-selected="false" data-pane="st">Studies</button>
-        </div>
-        <div class="pane" data-pane="pr">
-        <p>In year 3 I wanted a goal outside my studies, so I set myself the goal of doing an Ironman. My only background was running, so learning to swim and ride long distances was quite the task. I finished my first Ironman 70.3 that year.</p>
-        <p>The following year I went the full distance and finished a full Ironman, and got married! Fitting the training around my studies taught me a lot about time management and persistence.</p>
-        <p>With training taking most of my free time, I didn't have room for big side projects. I did start a machine learning project, the classic one of using historical stock data to predict future prices, but I put it aside before pushing it, and one new PC later it is gone. One small project I did keep coming back to and finish was a betting odds scraper.</p>
-        <details class="side-project">
-          <summary><h3>Surebet scraper</h3><span class="more">Read more</span></summary>
-          <p>A Python and Selenium scraper that collects 1X2 football odds from four Danish bookmakers (vbet, Betinia, LeoVegas and Betsson) across the big five leagues and the Danish Superliga. Each site fought back in its own way, with shadow DOM, lazy-loaded lists and class names that change, so each one has its own scraping logic. Team names are normalised to shared codes and everything is stored in MySQL.</p>
-          <p>A small Flask API returns the best odds for each outcome across the bookmakers, and a simple JS page shows them. On top of that it checks for surebets, where 1/home + 1/draw + 1/away is below 1. However, with so few bookmakers, the best combined margin I found in Serie A was about 3.4%, so no free money yet.</p>
-          <p>Part of the problem is that Denmark only has a small number of licensed betting sites, so there are few prices to compare. Naturally, adding more sports would raise the chances, especially binary (two-outcome) sports like tennis, where only two prices have to line up instead of three.</p>
-        </details>
-        <div class="photos">
-          <figure>
-            <img src="images/ironman-70-3.jpg" alt="Crossing the finish line at Ironman 70.3" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Photo: Ironman 70.3 finish'}))">
-            <figcaption>Ironman 70.3, Y3</figcaption>
-          </figure>
-          <figure>
-            <img src="images/ironman-full.jpg" alt="Crossing the finish line at a full Ironman" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Photo: full Ironman finish'}))">
-            <figcaption>Ironman, Y4</figcaption>
-          </figure>
-        </div>
-      </div>
-        <div class="pane" data-pane="st" hidden>
-        <p class="studies-intro">In years 3 and 4 I finished my bachelor's project and started my master's, leaning towards security, systems and machine learning. My average for these two years is 10.5. The courses that stood out:</p>
-          <table class="courses"><thead><tr><th>Course</th><th>Grade</th></tr></thead><tbody><tr><td>Bachelor's project (15 ECTS)</td><td>12</td></tr><tr><td>IT Security<span class="used">Used in <a href="FrandsenTV/index.html">FrandsenTV</a></span></td><td>12</td></tr><tr><td>Proactive Computer Security<span class="used">Used in <a href="FrandsenTV/index.html">FrandsenTV</a></span></td><td>12</td></tr><tr><td>Advanced Computer Systems<span class="used">Used in <a href="FrandsenTV/index.html">FrandsenTV</a></span></td><td>12</td></tr><tr><td>Reactive and Event-Based Systems<span class="used">Used in <a href="FrandsenTV/index.html">FrandsenTV</a></span></td><td>12</td></tr><tr><td>Deep Learning<span class="used">Used in Stock model</span></td><td>12</td></tr><tr><td>Cloud-based Health Apps</td><td>12</td></tr><tr><td>Programming Massively Parallel Hardware</td><td>10</td></tr></tbody></table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Y5: FrandsenTV -->
-    <section id="y5" class="year">
-      <div class="year-body">
-        <h2>FrandsenTV</h2>
-        <div class="subtabs" role="tablist" aria-label="Studies or projects">
-          <button role="tab" aria-selected="true" data-pane="pr">Projects</button>
-          <button role="tab" aria-selected="false" data-pane="st">Studies</button>
-        </div>
-        <div class="pane" data-pane="pr">
-        <p>The TV system I built for my own living room: Qt 6 and C++ on a small Debian PC, driven by the normal TV remote. Click it to see the demo and how it works.</p>
-        <p>The repository is private because parts of it deal with third-party streaming sources.</p>
-        <a class="enter" href="FrandsenTV/index.html" aria-label="Open the FrandsenTV showcase">
-          <div class="tv">
-            <div class="tv-screen">
-              <div class="tv-nav"><b>FrandsenTV</b><span>Home</span><span>TV</span><span>Movies</span><span>Games</span><span>Apps</span></div>
-              <div class="tv-row-title">Continue Watching</div>
-              <div class="tv-row"><i class="p"><u style="width:70%"></u></i><i class="p"><u style="width:35%"></u></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
-              <div class="tv-row-title">Recommended</div>
-              <div class="tv-row"><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
-            <div class="tv-stand"></div>
-          </div>
-          <span class="enter-label">Enter FrandsenTV &rarr;</span>
-        </a>
-      </div>
-        <div class="pane" data-pane="st" hidden>
-        <p class="studies-intro">My final year is still under way. So far I've taken these two:</p>
-          <table class="courses"><thead><tr><th>Course</th><th>Grade</th></tr></thead><tbody><tr><td>Natural Language Processing</td><td>10</td></tr><tr><td>IT Project Management</td><td>10</td></tr></tbody></table>
-          <p class="studies-intro" style="margin-top:20px">I'm writing my master's thesis on Energy Aware AI inference in a Mesh network.</p>
-          <p class="studies-intro">From April 2027 I'll be a teaching assistant in Proactive Computer Security, a master's course I took myself and got 12 in.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="year">
-      <div class="year-body">
-        <h2>Skills</h2>
-        <p>What I work with, and where I have used it.</p>
-        <h3>Work</h3>
-        <table class="skills"><tbody><tr><td>Teaching assistant (from April 2027)</td><td>Proactive Computer Security, University of Copenhagen</td></tr></tbody></table>
-        <h3>Languages</h3>
-        <table class="skills"><tbody><tr><td>Python</td><td>Surebet scraper, stock model, data analysis and ML coursework</td></tr><tr><td>C++</td><td>FrandsenTV</td></tr><tr><td>JavaScript, HTML and CSS</td><td>This site, the web terminal and its games</td></tr><tr><td>SQL</td><td>Surebet scraper (MySQL), FrandsenTV (SQLite)</td></tr><tr><td>C#</td><td>A lot of .NET work</td></tr><tr><td>C</td><td>Computer Systems</td></tr><tr><td>F#</td><td>First-year programming courses, on .NET</td></tr><tr><td>Haskell</td><td>Bachelor's project, Advanced Programming</td></tr><tr><td>CUDA and Futhark</td><td>Programming Massively Parallel Hardware</td></tr></tbody></table>
-        <h3>Frameworks and tools</h3>
-        <table class="skills"><tbody><tr><td>.NET</td><td>A lot of experience, with C# and F#</td></tr><tr><td>Qt 6 and QML</td><td>FrandsenTV</td></tr><tr><td>Flask</td><td>Surebet scraper API</td></tr><tr><td>Selenium</td><td>Surebet scraper</td></tr><tr><td>MySQL and SQLite</td><td>Surebet scraper, FrandsenTV</td></tr><tr><td>Git</td><td>All of my projects</td></tr></tbody></table>
-        <h3>Systems and security</h3>
-        <table class="skills"><tbody><tr><td>Linux (Debian)</td><td>FrandsenTV runs on a small Debian PC</td></tr><tr><td>Networking and VPN</td><td>FrandsenTV keeps its own network and VPN healthy</td></tr><tr><td>Client/server design</td><td>FrandsenTV CoreClient and CoreServer</td></tr><tr><td>IT security</td><td>IT Security and Proactive Computer Security, both graded 12</td></tr></tbody></table>
-        <h3>Data and machine learning</h3>
-        <table class="skills"><tbody><tr><td>Data processing and analysis</td><td>Modelling and Analysis of Data, stock model</td></tr><tr><td>Image analysis</td><td>Signal and Image Processing, Deep Learning</td></tr><tr><td>Deep learning</td><td>Deep Learning, stock model</td></tr><tr><td>Natural language processing</td><td>NLP course</td></tr></tbody></table>
-      </div>
-    </section>
 
     </div>
   </main>
@@ -191,6 +227,14 @@ Here are my current projects:
       }), { root: car, threshold: 0.6 });
       slides.forEach(s => io.observe(s));
       tabs.forEach((t, k) => t.addEventListener('click', e => { e.preventDefault(); go(k); }));
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[data-go]'); if (!a) return;
+        e.preventDefault();
+        const k = slides.findIndex(s => s.id === a.dataset.go);
+        const btn = a.dataset.pane && slides[k].querySelector(`.subtabs button[data-pane="${a.dataset.pane}"]`);
+        if (btn) btn.click();
+        go(k);
+      });
       document.getElementById('prev').addEventListener('click', () => go(cur - 1));
       document.getElementById('next').addEventListener('click', () => go(cur + 1));
       document.addEventListener('keydown', e => {
